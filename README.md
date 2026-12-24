@@ -1,0 +1,1 @@
+Imágenes aprobadas para Pinterest.
