@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Pines</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#5a1422">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap"><link rel="stylesheet" href="css/style.css"></head><body>
+<header><div class="w"><h1>Pines</h1><div id="cuentas" class="fila"></div><div id="cifras"></div></div></header>
+<p id="msg" class="w" role="status"></p>
+<section id="inicio" class="w"><h2>Elige tu carpeta RRSS</h2><p>Dentro habrá una carpeta por cuenta y, en cada una, una por año y semana. Las imágenes y los textos se quedan en tu ordenador.</p><div class="fila"><button id="seguir" class="pri" hidden></button><button id="elegir" class="pri">Elegir carpeta</button></div></section>
+<main id="trabajo" hidden>
+<section class="banda"><div class="w bloque">
+<div class="campos"><label>Semana<select id="semana"></select></label><button id="recargar">Releer carpeta</button><label>Crear semana<input id="nuevaS" placeholder="2027-S03"></label><button id="nueva">Crear carpeta</button></div>
+<small id="ruta"></small>
+<form id="plan" class="campos"><label>Pines al día<input id="alDia" type="number" min="1" max="25" value="7"></label><label>Primera hora<input id="primera" type="time" value="14:00"></label><label>Última hora<input id="ultima" type="time" value="23:30"></label><button class="pri">Repartir aprobados</button></form>
+<div class="fila"><button id="todos">Aprobar todos los completos</button><button id="generar" class="pri">Generar archivo para Pinterest</button><button id="subido" hidden>Ya lo he subido a Pinterest</button></div>
+</div></section>
+<section class="w lista"><h2>Pines de la semana</h2><div id="filtros" class="fila"></div><div id="rejilla"></div><p id="vacio" hidden>No hay pines aquí. Mete imágenes PNG o JPG en la carpeta de la semana y pulsa «Releer carpeta».</p></section>
+<section class="banda"><div class="w bloque"><h2>Subir el archivo a Pinterest</h2><ol><li>En el ordenador, entra en la cuenta de empresa correcta.</li><li>Abre Configuración y después Importar contenido.</li><li>Sube el archivo CSV que está en la carpeta de la semana.</li></ol>
+<details id="clave"><summary>Clave de GitHub</summary><p>Sirve para copiar las imágenes aprobadas a una dirección pública, que es de donde las recoge Pinterest. Crea en GitHub una clave de tipo «fine-grained», solo para el repositorio pins y con permiso Contents de lectura y escritura. Se guarda en este navegador, donde también podrían leerla tus otras apps de la misma dirección.</p><p id="hay"></p><form id="fc" class="campos"><label>Clave<input id="token" type="password" autocomplete="off"></label><button>Guardar clave</button><button id="quitar" type="button">Olvidar clave</button></form></details></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><form id="ef"><h2 id="dt">Editar pin</h2><div class="ed"><img id="e_foto" alt="Imagen del pin"><div class="bloque">
+<label>Título <small id="nt"></small><input id="e_titulo"></label><label>Descripción <small id="nd"></small><textarea id="e_descripcion" rows="5"></textarea></label>
+<label>Tablero<input id="e_tablero" list="tableros"><small>Igual que en Pinterest, emojis incluidos. Si no coincide, se crea otro.</small></label><datalist id="tableros"></datalist>
+<label>Enlace (opcional)<input id="e_enlace" type="url" placeholder="https://"></label><label>Palabras clave, separadas por comas<input id="e_claves"></label><label>Fecha y hora<input id="e_fecha" type="datetime-local"></label></div></div>
+<p id="e_err" class="mal" role="alert"></p><div class="fila"><button type="button" id="e_aprobar" class="pri">Guardar y aprobar</button><button type="button" id="e_guardar">Guardar</button><button type="button" id="e_cerrar">Cerrar</button></div></form></dialog>
+<script type="module" src="js/app.js"></script></body></html>
